@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For You, Kitty 💌</title>
+<style>
+  :root { --bg:#0f0f12; --fg:#fff; --pink:#ff4d88; --muted:#cfcfd4; }
+  html,body{height:100%;margin:0;background:radial-gradient(1200px 700px at 50% -10%, #1a1a22, #0f0f12);}
+  .wrap{min-height:100%;display:grid;place-items:center;padding:24px;color:var(--fg);font-family:system-ui, -apple-system, Segoe UI, Roboto, sans-serif;text-align:center}
+  .card{
+    max-width:560px;margin:0 auto;padding:34px 28px;border-radius:22px;
+    background:rgba(255,255,255,0.05);backdrop-filter:blur(8px);
+    box-shadow:0 18px 40px rgba(0,0,0,.45);position:relative;overflow:hidden;
+  }
+  h1{font-size:2.2rem;margin:.3rem 0 0}
+  p{opacity:.95;line-height:1.6;margin:.65rem 0 0}
+  .muted{color:var(--muted);opacity:.95}
+  .heart{
+    width:130px;height:130px;margin:0 auto 12px;position:relative;transform:rotate(-45deg);
+    animation:pulse 1.7s infinite;
+  }
+  .heart:before,.heart:after{content:"";position:absolute;width:130px;height:130px;background:var(--pink);border-radius:50%}
+  .heart:before{top:-65px;left:0} .heart:after{left:65px;top:0}
+  @keyframes pulse{0%,100%{transform:rotate(-45deg) scale(1)}50%{transform:rotate(-45deg) scale(1.08)}}
+  .btn{
+    margin-top:16px;display:inline-block;padding:11px 16px;border-radius:999px;
+    background:var(--pink);color:white;text-decoration:none;font-weight:700
+  }
+  .float { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .float span{
+    position:absolute; font-size:18px; animation:fall 7s linear infinite; opacity:.9; filter:drop-shadow(0 3px 6px rgba(0,0,0,.35));
+  }
+  @keyframes fall{
+    0%{transform:translateY(-20vh) rotate(0deg); opacity:0}
+    10%{opacity:1}
+    100%{transform:translateY(120vh) rotate(360deg); opacity:0.9}
+  }
+  .footer{font-size:.86rem;margin-top:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="heart" aria-hidden="true"></div>
+    <h1>For <span id="her">Kitty</span> 💖</h1>
+    <p id="line1">Every day with you is my new favorite.</p>
+    <p class="muted" id="counter"></p>
+    <a class="btn" href="#" id="btn">Tap for a tiny secret</a>
+    <div class="float" id="float" aria-hidden="true"></div>
+    <div class="footer" id="footer"></div>
+  </div>
+</div>
+
+<script>
+  // ===== personalize here =====
+  const herName  = "Kitty";                 // her name
+  const fromName = "Rishi";                 // your name (change if you like)
+  const sinceISO = "2024-10-19";            // YYYY-MM-DD (19 Oct 2024)
+  // ============================
+
+  // Set name in heading
+  document.getElementById("her").textContent = herName;
+
+  // Day counter
+  function daysSince(iso){
+    const start = new Date(iso + "T00:00:00");
+    const now   = new Date();
+    const msPerDay = 24*60*60*1000;
+    // floor to remove partial day jitter across timezones
+    return Math.floor((now - start) / msPerDay);
+  }
+  const d = daysSince(sinceISO);
+  const sinceDate = new Date(sinceISO + "T00:00:00");
+  const niceDate = sinceDate.toLocaleDateString(undefined, { day:"2-digit", month:"short", year:"numeric" });
+  document.getElementById("counter").textContent =
+    `We’ve been us for ${d} day${d===1?"":"s"} — since ${niceDate}.`;
+
+  // Floating hearts/confetti
+  const float = document.getElementById("float");
+  const glyphs = ["💗","💞","💘","💕","💖","✨","🌙","⭐️","🌸"];
+  function drop(){
+    const s = document.createElement("span");
+    s.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    s.style.left = Math.random()*100 + "%";
+    s.style.animationDuration = (4 + Math.random()*5) + "s";
+    s.style.fontSize = (14 + Math.random()*22) + "px";
+    float.appendChild(s);
+    setTimeout(()=>s.remove(), 9000);
+  }
+  // initial burst
+  for (let i=0;i<24;i++) setTimeout(drop, i*120);
+  // gentle drizzle
+  setInterval(drop, 220);
+
+  // Button secret
+  const btn = document.getElementById("btn");
+  btn.addEventListener("click", e=>{
+    e.preventDefault();
+    alert(`Psst… ${fromName} loves you, ${herName}. A lot. 💞`);
+  });
+
+  // Footer line
+  document.getElementById("footer").textContent = `— ${fromName}`;
+</script>
+</body>
+</html>
